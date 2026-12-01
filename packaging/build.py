@@ -1,5 +1,6 @@
 from pathlib import Path
 import base64, json
+from shutil import copytree
 
 ROOT=Path(__file__).resolve().parents[1]
 template=(ROOT/'src/index.html').read_text()
@@ -15,5 +16,6 @@ for name in ['hero','discovery','banner','logo','icon']:
 (ROOT/'dist/ChonNghe.html').write_text(single)
 (ROOT/'dist/quantriweb').mkdir(exist_ok=True)
 (ROOT/'dist/quantriweb/index.html').write_text(out)
+copytree(ROOT/'bao-cao', ROOT/'dist/bao-cao', dirs_exist_ok=True)
 (ROOT/'dist/.app-version').write_text('1.3.2\n')
 print('Built v1.3.2: public site, /quantriweb and standalone ChonNghe.html')
