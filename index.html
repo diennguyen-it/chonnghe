@@ -36,6 +36,28 @@
 .survey-overview{margin:0 0 24px}.survey-overview .stat-card{border-top:4px solid var(--teal)}.survey-overview .stat-card:nth-child(2){border-top-color:#7C3AED}.survey-overview .stat-card:nth-child(3){border-top-color:#C26A13}.survey-overview .stat-card:nth-child(4){border-top-color:#2563EB}.survey-overview .stat-card strong span{font-size:14px;letter-spacing:0;margin-left:8px;color:var(--muted)}.survey-report .analytics-panels{margin:20px 0}.survey-report-controls{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:25px 0 14px}.survey-report-controls label{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}.survey-report-controls select{border:1px solid var(--control);border-radius:8px;padding:10px;background:#fff;color:var(--navy);min-height:44px}.survey-report-controls p{margin:0;font-size:12px;color:var(--muted)}.survey-bars{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:20px}.survey-bars li{margin:0;min-width:0}.survey-bar-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;font-size:12px;margin-bottom:9px;color:var(--navy)}.survey-bar-head strong{font-weight:600;line-height:1.6;flex:1;min-width:0}.survey-bar-head strong i{display:inline-block;width:9px;height:9px;border-radius:3px;background:var(--chart-color);margin-right:8px}.survey-bar-head>span{white-space:nowrap;font-size:11px;color:var(--muted)}.survey-bar-head b{font-size:15px;color:var(--navy)}.survey-bar-head em{font-size:12px;font-style:normal;font-weight:700;color:var(--chart-color);margin-left:6px}.survey-bar-track{height:9px;border-radius:6px;background:#edf1f5;overflow:hidden}.survey-bar-track>span{display:block;height:100%;border-radius:6px;background:var(--chart-color)}.survey-trend{overflow:auto;margin-top:12px}.survey-trend svg{width:100%;height:auto;min-width:450px;display:block}.survey-method{padding:15px 18px;background:#eaf4f1;border-radius:10px;font-size:12px;line-height:1.8;color:#395b57}.survey-data-note{font-size:12px;color:var(--muted);margin:-10px 0 20px}.auth-feedback{min-height:24px;font-size:13px;margin-top:12px}.forgot-password-link{display:inline-block;margin-top:14px;font-size:14px}.reset-success{padding:15px;background:#e6f4f1;border-radius:8px;color:var(--teal)}
 .survey-trend svg{height:250px}.hero-wide .hero{display:flex;flex-direction:column;align-items:stretch}.hero-wide .hero-copy{max-width:760px}.hero-wide .hero-visual img{width:100%;aspect-ratio:21/9;object-position:center 60%}.hero-wide .hero-note{max-width:500px}.admin-card input[type=color]{height:45px;max-width:180px;padding:5px}
 @media(max-width:620px){.survey-report-controls{flex-direction:column;align-items:stretch}.survey-report-controls label{justify-content:space-between}.survey-bar-head{gap:9px}.survey-bar-head>span{font-size:10px}.survey-bar-head b{font-size:13px}.survey-bar-head em{margin-left:3px}.survey-report .stat-card strong span{font-size:11px;display:block;margin:5px 0 0}.survey-bars{gap:18px}.hero-wide .hero-visual img{aspect-ratio:1.7}}
+.workshop-dashboard{padding-bottom:0}
+.workshop-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:0 0 24px}
+.workshop-actions [role=status]{margin:0}
+.workshop-totals{grid-template-columns:repeat(3,minmax(0,1fr))}
+.workshop-chart{overflow-x:auto}
+.workshop-chart svg{display:block;width:100%;height:auto;min-width:560px}
+.workshop-chart-key{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 22px;margin-bottom:16px}
+.workshop-chart-key i{display:inline-block;width:12px;height:12px;margin-right:6px}
+.workshop-table{width:100%;border-collapse:collapse;text-align:left}
+.workshop-table th,.workshop-table td{padding:8px;border-bottom:1px solid var(--border)}
+.workshop-table tbody th{font-weight:600}
+.workshop-table td{white-space:nowrap}
+.workshop-form-section{margin-bottom:18px}
+.workshop-form-section h2{font-size:19px}
+.workshop-matrix,.workshop-field{min-width:0;margin:0 0 18px;padding:0;border:0}
+.workshop-matrix>legend,.workshop-field>legend,.workshop-field>label:first-child{font-weight:650}
+.workshop-matrix>legend{margin-bottom:10px}
+.workshop-field>label,.workshop-other{display:block}
+.workshop-field select,.workshop-field textarea,.workshop-field input[type=text]{display:block;width:100%;border:1px solid var(--control);border-radius:8px;padding:10px;color:var(--ink);background:var(--surface);margin-top:5px;min-height:44px}
+.workshop-multiple>label{padding:5px 0}
+.workshop-other{margin-top:8px}
+@media(max-width:540px){.workshop-totals{grid-template-columns:1fr}.workshop-table th,.workshop-table td{padding:5px}.workshop-table{font-size:.84rem}}
 
 .exploration-nav{background:#eef5f4;border-bottom:1px solid var(--border);padding:14px 0}
 .container>.exploration-nav{border:1px solid var(--border);border-radius:12px;margin-bottom:30px;padding:12px}.container>.exploration-nav>.container{width:auto}
@@ -71,7 +93,7 @@
         <a href="#arena" data-nav="arena">Đấu trường</a>
         <a href="#map" data-nav="map">Bản đồ 11 nhóm ngành</a>
         <a href="#stats" data-nav="stats">Thống kê</a>
-        <a href="bao-cao/bao-cao-khao-sat.html">Khảo sát trước và sau</a>
+        <a href="#survey-before" data-nav="survey-before">Khảo sát trước và sau</a>
       </nav>
     </div>
   </header>
@@ -262,7 +284,7 @@
   function renderSurveyReport(report,container){
     if(!report.survey)throw new Error('Dữ liệu khảo sát đang được cập nhật. Vui lòng tải lại trang.');
     dashReport=report;const s=report.survey;
-    container.innerHTML=`<section class="container section-page survey-report"><div class="stats-heading"><div><div class="eyebrow">Thống kê khảo sát</div><h1>Kết quả khảo sát chọn nghề</h1><p class="muted small">Tổng hợp ẩn danh · cập nhật ${new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · tự làm mới mỗi 30 giây</p></div><a class="text-button" href="#home">Về trang chủ</a></div><div class="stats-grid core-stats survey-overview">${statCard('Lượt hoàn thành khảo sát',s.completed,'Bài khảo sát 30 câu đã gửi')}${statCard('Có gợi ý ngành nghề',s.with_recommendations,s.completed?C.percentText(s.with_recommendations,s.completed)+' tổng số bài khảo sát':'Chưa có bài khảo sát')}${statCard('Ngành được gợi ý',s.careers_count,'Số ngành khác nhau trong kết quả')}${statCard('Lĩnh vực được gợi ý',s.groups_count,'Số nhóm lĩnh vực có kết quả')}</div><p class="survey-data-note">Mỗi lượt là một bài khảo sát hoàn thành, không phải số học sinh duy nhất.</p><section class="chart-panel"><h2>Số lượt khảo sát trong 7 ngày gần nhất</h2>${C.surveyDaily(report.days||[])}</section><div class="survey-report-controls"><label for="survey-metric">Ngành nghề &amp; lĩnh vực<select id="survey-metric"><option value="top3" ${surveyMetric==='top3'?'selected':''}>Có trong ba gợi ý</option><option value="priority1" ${surveyMetric==='priority1'?'selected':''}>Ưu tiên 1</option></select></label><p>Số lượt và tỷ lệ % trên bài khảo sát có gợi ý ngành</p></div><div class="analytics-panels"><section class="chart-panel"><h2>5 ngành nghề nổi bật</h2><p class="chart-description">Các ngành xuất hiện nhiều nhất theo tiêu chí đã chọn.</p><div id="survey-career-chart"></div></section><section class="chart-panel"><h2>Phân bố theo lĩnh vực</h2><p class="chart-description">Mỗi bài chỉ tính một lần cho cùng một lĩnh vực.</p><div id="survey-field-chart"></div></section></div><p class="survey-method">Mẫu tính tỷ lệ: <strong>${n(s.with_recommendations)} bài có gợi ý ngành</strong>. Một bài có thể gợi ý nhiều ngành hoặc nhiều lĩnh vực, vì vậy tổng tỷ lệ có thể vượt 100%. Màu sắc của ngành tương ứng với lĩnh vực. Đây là thống kê kết quả khảo sát, không phải tỷ lệ tuyển sinh hoặc xếp hạng thị trường lao động.</p><p id="survey-refresh-status" class="stats-error" role="status"></p></section>`;
+    container.innerHTML=`<section class="container section-page survey-report"><div class="stats-heading"><div><div class="eyebrow">Thống kê khảo sát</div><h2>Kết quả bài trắc nghiệm 30 câu trên website</h2><p class="muted small">Tổng hợp ẩn danh · cập nhật ${new Date().toLocaleTimeString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh'})} · tự làm mới mỗi 30 giây</p></div><a class="text-button" href="#home">Về trang chủ</a></div><div class="stats-grid core-stats survey-overview">${statCard('Lượt hoàn thành khảo sát',s.completed,'Bài khảo sát 30 câu đã gửi')}${statCard('Có gợi ý ngành nghề',s.with_recommendations,s.completed?C.percentText(s.with_recommendations,s.completed)+' tổng số bài khảo sát':'Chưa có bài khảo sát')}${statCard('Ngành được gợi ý',s.careers_count,'Số ngành khác nhau trong kết quả')}${statCard('Lĩnh vực được gợi ý',s.groups_count,'Số nhóm lĩnh vực có kết quả')}</div><p class="survey-data-note">Mỗi lượt là một bài khảo sát hoàn thành, không phải số học sinh duy nhất.</p><section class="chart-panel"><h2>Số lượt khảo sát trong 7 ngày gần nhất</h2>${C.surveyDaily(report.days||[])}</section><div class="survey-report-controls"><label for="survey-metric">Ngành nghề &amp; lĩnh vực<select id="survey-metric"><option value="top3" ${surveyMetric==='top3'?'selected':''}>Có trong ba gợi ý</option><option value="priority1" ${surveyMetric==='priority1'?'selected':''}>Ưu tiên 1</option></select></label><p>Số lượt và tỷ lệ % trên bài khảo sát có gợi ý ngành</p></div><div class="analytics-panels"><section class="chart-panel"><h2>5 ngành nghề nổi bật</h2><p class="chart-description">Các ngành xuất hiện nhiều nhất theo tiêu chí đã chọn.</p><div id="survey-career-chart"></div></section><section class="chart-panel"><h2>Phân bố theo lĩnh vực</h2><p class="chart-description">Mỗi bài chỉ tính một lần cho cùng một lĩnh vực.</p><div id="survey-field-chart"></div></section></div><p class="survey-method">Mẫu tính tỷ lệ: <strong>${n(s.with_recommendations)} bài có gợi ý ngành</strong>. Một bài có thể gợi ý nhiều ngành hoặc nhiều lĩnh vực, vì vậy tổng tỷ lệ có thể vượt 100%. Màu sắc của ngành tương ứng với lĩnh vực. Đây là thống kê kết quả khảo sát, không phải tỷ lệ tuyển sinh hoặc xếp hạng thị trường lao động.</p><p id="survey-refresh-status" class="stats-error" role="status"></p></section>`;
     drawSurveyCharts(report,container);
     container.querySelector('#survey-metric').addEventListener('change',ev=>{surveyMetric=ev.target.value;drawSurveyCharts(report,container);});
   }
@@ -391,6 +413,213 @@
   captureAuthCallback();
   root.CareerBackend={url,key,rest,signIn,signUp,signOut,currentProfile,loadPublicData,submitAssessment,uploadImage,seedDefaults,manageAccounts,changePassword,requestPasswordReset,verifyRecovery,completePasswordRecovery,applyAppearance,isRecoverySession:()=>!!session?.recovery,getSession:()=>session};
 })(window);
+
+</script>
+  <script>
+(function (root) {
+  const { escape, integer, percentText } = root.CareerCharts;
+  const names = { before: 'Trước thực nghiệm', after: 'Sau thực nghiệm' };
+  const phases = ['before', 'after'];
+  const metrics = [
+    ['decided', 'Đã xác định ngành, nghề'],
+    ['verify', 'Ưu tiên kiểm chứng'],
+    ['backup', 'Có phương án dự phòng']
+  ];
+  const colors = ['#256b95', '#c35436'];
+
+  async function request(path, payload) {
+    const { url, key } = root.CareerBackend;
+    const headers = { apikey: key };
+    const options = { headers, signal: AbortSignal.timeout(12000) };
+    if (payload) {
+      Object.assign(headers, { 'Content-Type': 'application/json', Prefer: 'return=minimal' });
+      Object.assign(options, { method: 'POST', body: JSON.stringify(payload) });
+    }
+    const result = await fetch(url + '/rest/v1/' + path, options);
+    if (payload && result.status === 409) {
+      const error = await result.json();
+      if (error.code === '23505') return;
+    }
+    if (!result.ok) throw new Error('Không thể kết nối dữ liệu khảo sát.');
+    return payload ? undefined : result.json();
+  }
+
+  function chart(rows) {
+    const bottom = 227;
+    const height = 180;
+    let drawing = '';
+    for (let tick = 0; tick <= 100; tick += 20) {
+      const y = bottom - height * tick / 100;
+      drawing += `<line x1="52" x2="640" y1="${y}" y2="${y}" stroke="#d6e1e9"/><text x="44" y="${y+4}" text-anchor="end">${tick}%</text>`;
+    }
+    metrics.forEach(([metric, label], index) => {
+      const center = 151 + 195 * index;
+      rows.forEach((row, series) => {
+        const count = row[metric];
+        const n = row[metric + '_n'];
+        if (!n) return;
+        const size = count / n * height;
+        const x = center + (series ? 24 : -24);
+        drawing += `<rect x="${x-18}" y="${bottom-size}" width="36" height="${size}" fill="${colors[series]}"/>
+          <text x="${x}" y="${bottom-size-7}" text-anchor="middle" font-weight="700">${percentText(count, n)}</text>`;
+      });
+      drawing += `<text x="${center}" y="250" text-anchor="middle">${escape(label)}</text>`;
+    });
+    const table = metrics.map(([metric, label]) =>
+      `<tr><th scope="row">${escape(label)}</th>${rows.map(row => {
+        const count = row[metric], n = row[metric + '_n'];
+        return `<td>${n ? integer(count) + '/' + integer(n) + ' (' + percentText(count, n) + ')' : '—'}</td>`;
+      }).join('')}</tr>`).join('');
+    return `<div class="workshop-chart"><svg viewBox="0 0 660 268" role="img" aria-label="Biểu đồ cột nhóm của ba chỉ tiêu trước và sau thực nghiệm" font-size="13" fill="#183153">${drawing}</svg></div>
+      <div class="workshop-chart-key">${phases.map((phase, i) => `<span><i style="background:${colors[i]}" aria-hidden="true"></i>${names[phase]}</span>`).join('')}</div>
+      <table class="workshop-table"><thead><tr><th scope="col">Chỉ tiêu</th><th scope="col">Trước</th><th scope="col">Sau</th></tr></thead><tbody>${table}</tbody></table>`;
+  }
+
+  function renderDashboard(container) {
+    container.innerHTML = `<section class="container section-page workshop-dashboard">
+      <div class="stats-heading"><div><h1>Thống kê khảo sát trước và sau</h1>
+      <p class="muted">Tổng hợp từ phiếu khảo sát đã nhập và phiếu gửi trên website.</p></div></div>
+      <div class="workshop-actions">
+        <a class="button primary" href="#survey-before">Khảo sát trước</a>
+        <a class="button secondary" href="#survey-after">Khảo sát sau</a>
+        <a class="button secondary" href="bao-cao/bao-cao-khao-sat.html">Báo cáo hai đợt từ Excel</a>
+      </div>
+      <div data-workshop-totals><p role="status">Đang tải số liệu khảo sát…</p></div>
+    </section><div data-website-stats></div>`;
+    const totals = container.querySelector('[data-workshop-totals]');
+    root.CareerAnalytics.renderDashboard(container.querySelector('[data-website-stats]'));
+    request('workshop_survey_totals?select=phase,responses,decided,decided_n,verify,verify_n,backup,backup_n')
+      .then(data => {
+        const rows = phases.map(phase => data.find(row => row.phase === phase) || { responses: 0 });
+        const counts = [rows[0].responses + rows[1].responses, ...rows.map(row => row.responses)];
+        const labels = ['Tổng lượt khảo sát', ...phases.map(phase => names[phase])];
+        totals.innerHTML = `<div class="stats-grid survey-overview workshop-totals">${labels.map((label, index) =>
+          `<div class="stat-card"><p>${label}</p><strong>${integer(counts[index])}</strong></div>`).join('')}</div>
+          <section class="chart-panel"><h2>Ba chỉ tiêu về lựa chọn ngành, nghề</h2>${chart(rows)}</section>`;
+      }).catch(() => { totals.innerHTML = '<p role="alert">Chưa tải được số liệu trước và sau. Vui lòng tải lại trang.</p>'; });
+  }
+
+  function input(field) {
+    const { key, kind, limit, required, options, multiline, other } = field;
+    const label = escape(field.statement || field.prompt);
+    const id = 'workshop-' + key;
+    const needed = required ? ' required' : '';
+    if (kind === 'text') {
+      const content = multiline
+        ? `<textarea id="${id}" name="${key}" maxlength="${limit}" rows="4"${needed}></textarea>`
+        : `<input id="${id}" name="${key}" type="text" maxlength="${limit}" autocomplete="name"${needed}>`;
+      return `<div class="workshop-field"><label for="${id}">${label}</label>${content}</div>`;
+    }
+    if (kind === 'multiple') {
+      return `<fieldset class="workshop-field workshop-multiple"><legend>${label}</legend>${options.map(option =>
+        `<label><input name="${key}" type="checkbox" value="${escape(option)}"> ${escape(option)}</label>`).join('')}
+        ${otherInput(other)}</fieldset>`;
+    }
+    return `<div class="workshop-field"><label for="${id}">${label}</label>
+      <select id="${id}" name="${key}"${needed}><option value="">Chọn câu trả lời</option>${options.map(option =>
+        `<option value="${escape(option)}">${escape(option)}</option>`).join('')}</select>${otherInput(other)}</div>`;
+  }
+
+  function otherInput(key) {
+    if (!key) return '';
+    return `<label class="workshop-other" hidden>Ghi rõ phương án khác
+      <input type="text" name="${key}" maxlength="500" disabled></label>`;
+  }
+
+  function bindField(form, field) {
+    const inputs = [...form.querySelectorAll(`[name="${field.key}"]`)];
+    const first = inputs[0];
+    const other = field.other && form.elements.namedItem(field.other);
+    function validate() {
+      let selected;
+      if (field.kind === 'multiple') {
+        selected = inputs.filter(control => control.checked).map(control => control.value);
+        const invalid = !selected.length ? 'Vui lòng chọn ít nhất một phương án.'
+          : selected.length > field.limit ? `Chỉ chọn tối đa ${field.limit} phương án.`
+          : selected.length > 1 && selected.includes('Không gặp khó khăn đáng kể.') ? 'Hãy chọn riêng phương án “Không gặp khó khăn đáng kể”.' : '';
+        first.setCustomValidity(invalid);
+      } else {
+        selected = [first.value];
+      }
+      if (other) {
+        other.disabled = !selected.includes('Khác');
+        other.required = !other.disabled;
+        other.closest('label').hidden = other.disabled;
+        other.setCustomValidity(other.required && !other.value.trim() ? 'Vui lòng ghi rõ phương án khác.' : '');
+      }
+      if (field.kind === 'text') {
+        first.setCustomValidity(field.required && !first.value.trim() ? 'Vui lòng điền mục này.' : '');
+      }
+    }
+    inputs.forEach(control => control.addEventListener('input', validate));
+    if (other) other.addEventListener('input', validate);
+    validate();
+  }
+
+  function sections(fields) {
+    const groups = new Map();
+    for (const field of fields) {
+      if (!groups.has(field.section)) groups.set(field.section, new Map());
+      const group = groups.get(field.section);
+      if (!group.has(field.prompt)) group.set(field.prompt, []);
+      group.get(field.prompt).push(field);
+    }
+    return [...groups].map(([section, prompts]) =>
+      `<section class="chart-panel workshop-form-section"><h2>${escape(section)}</h2>
+        ${[...prompts].map(([prompt, items]) => items[0].statement
+          ? `<fieldset class="workshop-matrix"><legend>${escape(prompt)}</legend>
+             ${items.map(input).join('')}</fieldset>`
+          : items.map(input).join('')).join('')}</section>`).join('');
+  }
+
+  async function renderForm(container, phase) {
+    container.innerHTML = `<section class="container narrow section-page workshop-survey">
+      <h1>Khảo sát ${names[phase].toLowerCase()}</h1>
+      <p>Họ tên, lớp, trường và câu trả lời được lưu trong cơ sở dữ liệu. Trang thống kê công khai hiển thị số liệu tổng hợp.</p>
+      <div class="workshop-actions"><a href="#stats">Xem thống kê</a><a href="#survey-${phase === 'before' ? 'after' : 'before'}">${phase === 'before' ? 'Mở phiếu sau thực nghiệm' : 'Mở phiếu trước thực nghiệm'}</a></div>
+      <div data-workshop-form><p role="status">Đang tải biểu mẫu…</p></div></section>`;
+    const target = container.querySelector('[data-workshop-form]');
+    try {
+      const data = await request('workshop_survey_forms?select=definition&phase=eq.' + phase);
+      if (!data.length) throw new Error('Chưa có biểu mẫu.');
+      if (!target.isConnected) return;
+      const fields = data[0].definition.filter(field => field.kind !== 'timestamp' && !field.for_key);
+      target.innerHTML = `<form>${sections(fields)}<div class="workshop-actions">
+        <button class="button primary" type="submit">Gửi phiếu khảo sát</button><p role="status"></p>
+        </div></form>`;
+      const form = target.querySelector('form');
+      fields.forEach(field => bindField(form, field));
+      const button = form.querySelector('button');
+      const status = form.querySelector('[role="status"]');
+      const id = crypto.randomUUID();
+      form.addEventListener('submit', async event => {
+        event.preventDefault();
+        if (button.disabled) return;
+        const values = new FormData(form);
+        const payload = {};
+        for (const field of fields) {
+          payload[field.key] = field.kind === 'multiple' ? values.getAll(field.key) : values.get(field.key).trim();
+          if (field.other && values.has(field.other)) payload[field.other] = values.get(field.other).trim();
+        }
+        button.disabled = true;
+        status.textContent = 'Đang gửi phiếu…';
+        try {
+          await request('workshop_survey_responses', { id, phase, fields: payload });
+          target.innerHTML = '<div class="chart-panel" tabindex="-1"><h2>Đã gửi phiếu khảo sát</h2><a href="#stats">Xem thống kê khảo sát</a></div>';
+          target.firstElementChild.focus();
+        } catch {
+          status.textContent = 'Chưa xác nhận được phiếu. Vui lòng thử gửi lại.';
+          button.disabled = false;
+        }
+      });
+    } catch {
+      target.innerHTML = '<p role="alert">Chưa tải được biểu mẫu. Vui lòng tải lại trang.</p>';
+    }
+  }
+
+  root.WorkshopSurvey = { renderDashboard, renderForm };
+})(window);
+
 
 </script>
   <script>
@@ -544,7 +773,7 @@ const api={questions,valid,ready,rank,groups,reasons,arenaPair,validPicks};if(ty
   function toast(message){$('#toast').textContent=message;$('#toast').hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{$('#toast').hidden=true;},4200);}
   function go(route){if(location.hash!=='#'+route)location.hash=route;render(route);focusMain();}
   function focusMain(){main.focus({preventScroll:true});window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
-  function nav(route){document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(['quiz','warmup','assessment','review','result'].includes(route)?'quiz':route==='kept'?'arena':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
+  function nav(route){document.querySelectorAll('[data-nav]').forEach(a=>{if(a.dataset.nav===(['quiz','warmup','assessment','review','result'].includes(route)?'quiz':route==='kept'?'arena':route==='survey-after'?'survey-before':route))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});}
   function flowNav(route){const steps=[['quiz','Vòng khởi động'],['suggestions','Bộ công cụ nhận thức'],['arena','Đấu trường chọn ngành'],['map','Bản đồ 11 nhóm ngành']],active=route==='warmup'?'quiz':route==='kept'?'arena':route;return `<nav class="exploration-nav" aria-label="Hành trình 4 bước"><div class="container"><ol class="exploration-steps">${steps.map(([path,label],i)=>`<li><a class="exploration-step" href="#${path}" ${active===path?'aria-current="step"':''}><span>0${i+1}</span>${label}</a></li>`).join('')}</ol></div></nav>`;}
   function setPage(content){main.innerHTML=(['quiz','warmup','suggestions','arena','kept','map'].includes(state.route)?flowNav(state.route):'')+content;if(state.route==='method')main.querySelectorAll('p').forEach(p=>{const text=p.textContent.replace('Bốn gợi ý được đối chiếu trên toàn bộ ngành có hồ sơ; các lĩnh vực chưa có hồ sơ vẫn xuất hiện trong bản đồ.','Bốn gợi ý đại diện cho bốn nhóm khác nhau; mỗi nhóm dùng hồ sơ ngành có điểm cao nhất. Đấu trường so sánh hai cặp bán kết rồi một chung kết để ghi lại hướng ưu tiên do học sinh chọn.').replace('Không có dữ liệu tuyển sinh từng trường, ngành, năm đã được xác minh trong bản này.','Bộ lọc tổ hợp có 26 hồ sơ được đối chiếu theo chương trình, trường và năm 2026 tại Đại học Vinh và Đại học Bách khoa Hà Nội. Nguồn và phạm vi hiển thị trong bản đồ và hồ sơ ngành; dữ liệu chưa bao phủ toàn bộ danh mục.');if(text!==p.textContent)p.textContent=text;});window.CareerBackend?.applyAppearance?.();}
   function notice(text,kind=''){return `<div class="notice ${kind}" role="status">${text}</div>`;}
@@ -637,7 +866,7 @@ const api={questions,valid,ready,rank,groups,reasons,arenaPair,validPicks};if(ty
   function toggleCompare(id){if(state.compared.includes(id))state.compared=state.compared.filter(x=>x!==id);else if(state.compared.length>=3){toast('Bạn đã chọn ba ngành. Hãy bỏ một lựa chọn trước khi thêm ngành khác.');return false;}else state.compared.push(id);save();document.querySelectorAll('[data-compare]').forEach(input=>{input.checked=state.compared.includes(input.dataset.compare);});document.querySelectorAll('.compare-count').forEach(el=>el.textContent=state.compared.length);return true;}
   function confirmClear(){const a=S.assess(state.answers,D.questions);$('#dialog-content').innerHTML=`<div class="dialog-inner"><div class="dialog-top"><h2 id="dialog-title">Làm lại bài trắc nghiệm?</h2><button class="close-button" data-action="close-dialog" aria-label="Đóng">${icon('close')}</button></div><p>Câu trả lời (${a.answered}/30), kết quả và lựa chọn so sánh của ứng dụng trên trình duyệt này sẽ được xóa. Dữ liệu khác không bị tác động.</p><div class="button-row">${button('Xóa và bắt đầu lại','confirm-clear','primary')}${button('Giữ bài hiện tại','close-dialog','secondary')}</div></div>`;dialog.showModal();}
   function printResult(){const r=S.rank(state.answers,D);if(!['ok','flat'].includes(r.status)){toast('Chưa có kết quả đủ dữ liệu để in.');return;}$('#print-area').innerHTML=`<h1>Hồ sơ khám phá ngành học</h1><p>${esc(summary(r.assessment))}</p><p class="print-meta">Câu hỏi ${D.questionVersion} · Công thức ${D.scoringVersion} · Danh mục ${D.catalogVersion} · ${new Date().toLocaleDateString('vi-VN')}</p><h2>Sở thích theo khảo sát</h2><p>${S.dimensions.map((dim,i)=>`${dim} — ${dimLabels[i]}: ${fmt(r.assessment.scores.interest[i])}/100 (${r.assessment.counts[dim]}/3 câu)`).join('<br>')}</p>${r.status==='ok'?r.selected.map(row=>`<article><h2>${row.tied?'Đồng ưu tiên':'Ưu tiên'} ${row.priority}: ${esc(row.major.name)}</h2><p>Điểm đối chiếu: ${fmt(row.total)}/100 · I=${fmt(row.I)}; N=${fmt(row.N)}; V=${fmt(row.V)}</p><ul>${S.reasons(row,r.assessment,D).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><p><strong>Chuẩn bị:</strong> ${esc(row.major.preparation)}</p><p><strong>Trải nghiệm:</strong> ${esc(row.major.experience)}</p></article>`).join(''):'<p>Các ngành hiện có cùng điểm. Chưa tạo thứ tự ưu tiên.</p>'}${r.tieExtras.length?`<p><strong>Các ngành đồng hạng tại ranh giới gợi ý thứ ba:</strong> ${r.tieExtras.map(x=>esc(x.major.name)).join('; ')}.</p>`:''}${disclaimer()}`;try{window.print();}catch{toast('Môi trường này chưa hỗ trợ in. Hãy mở bản website trong trình duyệt độc lập.');}}
-  function render(route){state.route=route;nav(route);if(route==='quiz'||route==='warmup')renderWarmup();else if(route==='suggestions')renderSuggestions();else if(route==='arena')renderArena();else if(route==='kept')renderKept();else if(route==='assessment')participant?renderQuiz():renderParticipant();else if(route==='review')renderReview();else if(route==='result')renderResult();else if(route==='map')renderMap();else if(route==='method')renderMethod();else if(route==='compare')renderCompare();else if(route==='stats')A.renderDashboard(main);else if(route==='admin')window.CareerAdmin.render(main);else if(route==='forgot-password')window.CareerAdmin.renderForgot(main);else if(route==='reset-password')window.CareerAdmin.renderRecovery(main);else renderHome();A?.page(route);document.title=({home:'Chọn nghề · Hiểu mình, chọn hướng đi',quiz:'Trắc nghiệm khám phá bản thân',review:'Xem lại câu trả lời',result:'Ngành ưu tiên khám phá',map:'Bản đồ 11 nhóm ngành',method:'Phương pháp & giới hạn',compare:'So sánh ngành',stats:'Báo cáo thống kê',admin:'Quản trị Chọn nghề'})[route]||'Chọn nghề';}
+  function render(route){state.route=route;nav(route);if(route==='quiz'||route==='warmup')renderWarmup();else if(route==='suggestions')renderSuggestions();else if(route==='arena')renderArena();else if(route==='kept')renderKept();else if(route==='assessment')participant?renderQuiz():renderParticipant();else if(route==='review')renderReview();else if(route==='result')renderResult();else if(route==='map')renderMap();else if(route==='method')renderMethod();else if(route==='compare')renderCompare();else if(route==='stats')window.WorkshopSurvey.renderDashboard(main);else if(route==='survey-before'||route==='survey-after')window.WorkshopSurvey.renderForm(main,route.slice(7));else if(route==='admin')window.CareerAdmin.render(main);else if(route==='forgot-password')window.CareerAdmin.renderForgot(main);else if(route==='reset-password')window.CareerAdmin.renderRecovery(main);else renderHome();A?.page(route);document.title=({home:'Chọn nghề · Hiểu mình, chọn hướng đi',quiz:'Trắc nghiệm khám phá bản thân',review:'Xem lại câu trả lời',result:'Ngành ưu tiên khám phá',map:'Bản đồ 11 nhóm ngành',method:'Phương pháp & giới hạn',compare:'So sánh ngành',stats:'Báo cáo thống kê','survey-before':'Khảo sát trước thực nghiệm','survey-after':'Khảo sát sau thực nghiệm',admin:'Quản trị Chọn nghề'})[route]||'Chọn nghề';}
   document.addEventListener('change',e=>{const input=e.target;if(input.matches('[data-keep]')){if(input.checked)kept=[...new Set([...kept,input.dataset.keep])];else kept=kept.filter(id=>id!==input.dataset.keep);saveWarm();$('#keep-count').textContent=`Đã giữ ${kept.length}/4 ngành.`;}if(input.matches('[data-compare]')){if(!toggleCompare(input.dataset.compare))input.checked=false;}});
   document.addEventListener('click',e=>{const target=e.target.closest('[data-action]');if(!target)return;const action=target.dataset.action,id=target.dataset.id;
     if(action==='warm-question'){const next=Number(id);if(Number.isInteger(next)&&next>=0&&next<4){warmStep=next;renderWarmup();focusMain();}return;}
@@ -658,7 +887,7 @@ const api={questions,valid,ready,rank,groups,reasons,arenaPair,validPicks};if(ty
   if(/^\/quantriweb\/?$/.test(location.pathname)&&!location.hash)history.replaceState(null,'',location.pathname+'#admin');
   if(location.hash==='#admin'&&!/^\/quantriweb\/?$/.test(location.pathname))location.replace('/quantriweb/');
   restore();render(location.hash.slice(1)||'home');
-  window.CareerBackend?.loadPublicData().then(()=>{const route=location.hash.slice(1)||'home';if(!['admin','stats','forgot-password','reset-password'].includes(route))render(route);});
+  window.CareerBackend?.loadPublicData().then(()=>{const route=location.hash.slice(1)||'home';if(!['admin','stats','survey-before','survey-after','forgot-password','reset-password'].includes(route))render(route);});
 })();
 
 

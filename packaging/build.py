@@ -5,7 +5,7 @@ from shutil import copytree
 ROOT=Path(__file__).resolve().parents[1]
 template=(ROOT/'src/index.html').read_text()
 out=template.replace('<!-- INLINE_STYLE -->','<style>\n'+'\n'.join((ROOT/'src'/name).read_text() for name in ['style.css','analytics.css','admin.css','brand.css','survey-stats.css','exploration.css'])+'\n</style>')
-for key,filename in [('DATA','data.js'),('SCORING','scoring.js'),('CHARTS','charts.js'),('ANALYTICS','analytics.js'),('ORGANIZATIONS','organizations.js'),('SUPABASE','supabase.js'),('ADMIN','admin.js'),('STUDENT_REFERENCE','student-reference.js'),('ADMISSIONS','admissions.js'),('WARMUP','warmup.js'),('APP','app.js')]:
+for key,filename in [('DATA','data.js'),('SCORING','scoring.js'),('CHARTS','charts.js'),('ANALYTICS','analytics.js'),('ORGANIZATIONS','organizations.js'),('SUPABASE','supabase.js'),('WORKSHOP_SURVEY','workshop-survey.js'),('ADMIN','admin.js'),('STUDENT_REFERENCE','student-reference.js'),('ADMISSIONS','admissions.js'),('WARMUP','warmup.js'),('APP','app.js')]:
     script=(ROOT/'src'/filename).read_text().replace('</script','<\\/script')
     out=out.replace(f'<!-- INLINE_{key} -->','<script>\n'+script+'\n</script>')
 single=out
